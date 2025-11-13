@@ -49,7 +49,7 @@ bool valid_partial(int r) {
     return true;
 }
 
-// Backtracking ligne par ligne
+// Résolution récursive
 bool solve(int r = 0) {
     if (r == N) {
         for (int c = 0; c < N; ++c) {
@@ -72,6 +72,7 @@ bool solve(int r = 0) {
     return false;
 }
 
+// Lecture d'une ligne d'indices
 vector<int> parse_hint_line(const string &line) {
     vector<int> result;
     if (line.find(' ') != string::npos) {
@@ -87,10 +88,28 @@ vector<int> parse_hint_line(const string &line) {
     return result;
 }
 
+// --- Affichage graphique dans la console ---
+void afficherGrilleGraphique() {
+    cout << "\n";
+    for (int r = 0; r < N; ++r) {
+        for (int c = 0; c < N; ++c) {
+            char sym = grid[r][c];
+            if (sym == 'X')
+                cout << "🟥 "; // Rouge pour X
+            else if (sym == 'O')
+                cout << "🟪 "; // Violet pour O
+            else
+                cout << "⬛ "; // Vide
+        }
+        cout << "\n";
+    }
+    cout << "\n";
+}
+
 int main() {
     cout << "Entrez la taille de la grille (N) : ";
     cin >> N;
-    cin.ignore(); // vider le buffer après la saisie du nombre
+    cin.ignore();
 
     row_hints.resize(N);
     col_hints.resize(N);
@@ -123,13 +142,10 @@ int main() {
     if (solve()) {
         auto end = chrono::high_resolution_clock::now();
         chrono::duration<double> diff = end - start;
-        cout << "\n✅ Solution trouvée en " << diff.count() << " secondes\n\n";
-        for (auto &row : grid) {
-            for (char c : row) cout << c << " ";
-            cout << "\n";
-        }
+        cout << "\n✅ Solution trouvée en " << diff.count() << " secondes !\n";
+        afficherGrilleGraphique();
     } else {
-        cout << "\n❌ Aucune solution trouvée\n";
+        cout << "\n❌ Aucune solution trouvée.\n";
     }
 
     return 0;
